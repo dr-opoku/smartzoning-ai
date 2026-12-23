@@ -154,7 +154,7 @@ def decide(data, state, size, mode):
             state["handoff"] = state["path"]
     done = state.get("handoff")
 
-    head = (f"Automatic fuel-gauge notice from context_handoff.py (mode: {mode}), not typed by the "
+    head = (f"Automatic fuel-gauge notice from context_soft_handoff.py (mode: {mode}), not typed by the "
             f"user. Measured context: {size:,} tokens (tier 1: {notice:,}, tier 2: {final:,}). ")
     how = (f"If the user chooses a handoff, write it to {state['path']}. "
            + (f"Follow the format in {FORMAT}. " if state["format"]
@@ -277,5 +277,5 @@ if __name__ == "__main__":
         if result:
             print(json.dumps(result))
     except Exception as error:
-        print(f"context_handoff: {type(error).__name__}", file=sys.stderr)
+        print(f"context_soft_handoff: {type(error).__name__}", file=sys.stderr)
     sys.exit(0)

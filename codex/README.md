@@ -29,9 +29,9 @@ include_instructions = false
 
 ---
 
-## 2. Two-Tier, Skill-Aligned Context Hook (`hooks/context_handoff.py`)
+## 2. Two-Tier, Skill-Aligned Context Hook (`hooks/context_soft_handoff.py`)
 
-This guide ships a runnable Python hook ([`hooks/context_handoff.py`](./hooks/context_handoff.py)), example hook wiring ([`hooks.example.json`](./hooks.example.json)), and offline tests ([`tests/test_context_handoff.py`](./tests/test_context_handoff.py)).
+This guide ships a runnable Python hook ([`hooks/context_soft_handoff.py`](./hooks/context_soft_handoff.py)), example hook wiring ([`hooks.example.json`](./hooks.example.json)), and offline tests ([`tests/test_context_handoff.py`](./tests/test_context_handoff.py)).
 
 | Mode | 120k (Tier 1 — Flexible Zone) | 150k (Tier 2 — Safety Net) | `Stop` Hook |
 | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ This guide ships a runnable Python hook ([`hooks/context_handoff.py`](./hooks/co
 
 ```bash
 mkdir -p ~/.codex/hooks
-cp hooks/context_handoff.py ~/.codex/hooks/
+cp hooks/context_soft_handoff.py ~/.codex/hooks/
 ```
 
 Wire `PreToolUse`, `PostToolUse`, `Stop`, and `PostCompact` using [`hooks.example.json`](./hooks.example.json).

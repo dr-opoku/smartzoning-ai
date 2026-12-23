@@ -17,7 +17,7 @@ class CodexHandoffTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         spec = importlib.util.spec_from_file_location(
-            "codex_context_handoff", Path(__file__).resolve().parents[1] / "hooks" / "context_handoff.py")
+            "codex_context_soft_handoff", Path(__file__).resolve().parents[1] / "hooks" / "context_soft_handoff.py")
         self.hook = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.hook)
         self.hook.STATE_DIR = str(self.root / "state")
@@ -124,7 +124,7 @@ class CodexHandoffTests(unittest.TestCase):
             self.assertIsNone(self.fire("PreToolUse", sid="off", tokens=160000))
 
     def run_script(self, payload):
-        script = Path(__file__).resolve().parents[1] / "hooks" / "context_handoff.py"
+        script = Path(__file__).resolve().parents[1] / "hooks" / "context_soft_handoff.py"
         env = dict(os.environ, HOME=str(self.root), CODEX_HANDOFF_STATE_DIR=str(self.root / "cli"))
         return subprocess.Popen([sys.executable, "-B", str(script)], stdin=subprocess.PIPE, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True), payload

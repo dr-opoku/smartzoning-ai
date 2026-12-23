@@ -18,7 +18,7 @@ Every CLI room ships the same three deliverables: **lean startup config**, **run
 | :--- | ---: | ---: | :---: | :---: |
 | **[Claude Code](claude/README.md)** | `32,086 → 13,458` tokens | **−58%** | [`claude/hooks/context_handoff.py`](claude/hooks/context_handoff.py) | [`claude/tests/`](claude/tests/test_context_handoff.py) |
 | **[Antigravity CLI](antigravity/README.md)** | `18.8k → 5.7k` TUI (`13,390 → 4,124` headless) | **−70%** | [`antigravity/hooks/context_handoff.py`](antigravity/hooks/context_handoff.py) | [`antigravity/tests/`](antigravity/tests/test_context_handoff.py) |
-| **[Codex CLI](codex/README.md)** | `~15,600 → ~3,600` tokens | **−77%** | [`codex/hooks/context_handoff.py`](codex/hooks/context_handoff.py) | [`codex/tests/`](codex/tests/test_context_handoff.py) |
+| **[Codex CLI](codex/README.md)** | `~15,600 → ~3,600` tokens | **−77%** | [`codex/hooks/context_soft_handoff.py`](codex/hooks/context_soft_handoff.py) | [`codex/tests/`](codex/tests/test_context_handoff.py) |
 
 *(Using Gemini chat, API, or an older CLI? See the manual guide in [gemini/README.md](gemini/README.md). Each measurement above is a within-product before/after comparison—see each guide for exact versions and methodology.)*
 
