@@ -1,0 +1,10 @@
+# Minimal Codex CLI lean startup profile.
+# Copy or merge into your Codex configuration directory and run:
+#   codex --profile lean
+#
+# Measure the startup difference before and after:
+#   codex debug prompt-input 'Hello!'
+#   codex --profile lean debug prompt-input 'Hello!'
+
+[profiles.lean.skills]
+include_instructions = false

@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "command": "python3 ~/.codex/hooks/context_handoff.py",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "command": "python3 ~/.codex/hooks/context_handoff.py",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "command": "python3 ~/.codex/hooks/context_handoff.py",
+        "timeout": 10
+      }
+    ],
+    "PostCompact": [
+      {
+        "command": "python3 ~/.codex/hooks/context_handoff.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

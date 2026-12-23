@@ -1,0 +1,12 @@
+{
+  "enableArtifact": false,
+  "disableBundledSkills": true,
+  "disableWorkflows": true,
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "deny": [
+      "ReportFindings",
+      "ScheduleWakeup"
+    ]
+  }
+}
