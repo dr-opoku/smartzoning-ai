@@ -26,12 +26,15 @@ git remote set-url origin git@github.com:dr-opoku/smartzoning-ai.git
 
 ## Why This Exists: The Smart Zone vs. The Dumb Zone
 
-Every AI session runs inside a **token window** — the model's working memory. Even when a tool advertises a 200k–1M+ token limit, answer quality does not stay flat from start to finish:
+SmartZoningAI takes its name from a practical way of thinking about a model’s context window. Instructions, tool definitions and conversation history all take up space. Loading less at startup leaves more room for the task.
 
-- **The Smart Zone:** Early in the window, the model follows rules reliably, tracks details, and makes fewer mistakes.
-- **The Dumb Zone:** As the window fills with old logs, unused tool definitions, and long chat history, accuracy drops quietly. There is no error message — the model simply drifts, repeats mistakes, or ignores earlier instructions.
+- **Smart Zone** — the earlier part of a session, when there is usually less competing information.
+- **Transition** — the interval between reminders. Check whether the model still follows the instructions and decide what to carry forward.
+- **Dumb Zone** — the higher-risk region where the model may overlook details or repeat mistakes.
 
-This practical mental model was popularized by **Matt Pocock** at [aihero.dev](https://www.aihero.dev) (see [`dictionary-of-ai-coding`](https://github.com/mattpocock/dictionary-of-ai-coding) and [`skills`](https://github.com/mattpocock/skills)). It is also backed by empirical research:
+The reminders track how much context is in use. They cannot measure answer quality. The thresholds are adjustable because performance varies by model and task.
+
+This practical mental model was popularized by **Matt Pocock** at [aihero.dev](https://www.aihero.dev) (see [`dictionary-of-ai-coding`](https://github.com/mattpocock/dictionary-of-ai-coding) and [`skills`](https://github.com/mattpocock/skills)). The following studies explore how models use long contexts. Neither establishes the specific reminder thresholds used here.
 
 - **Liu et al., *"Lost in the Middle: How Language Models Use Long Contexts"*** ([arXiv:2307.03172](https://arxiv.org/abs/2307.03172)) — shows that model accuracy forms a U-shaped curve and drops sharply when key facts sit in the middle of a long prompt.
 - **Chroma Research, *"Context Rot"*** ([research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)) — demonstrates how increasing input token count steadily degrades reasoning and retrieval quality well before a model's maximum limit.
