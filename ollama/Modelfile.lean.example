@@ -1,0 +1,14 @@
+# Reference lean Modelfile for Ollama.
+# Replace <base-model> with your target tag (e.g., qwen3:14b, llama3.1:8b).
+# Adjust num_ctx to match your model class in ollama_context_guard.py:
+#   small (3B-9B):  8192 - 16384
+#   mid  (14B-32B): 16384 - 32768
+#   large (70B+):   32768 - 65536
+FROM <base-model>
+
+PARAMETER num_ctx 16384
+PARAMETER num_keep 64
+
+SYSTEM """
+Be concise, factual, and direct. Follow explicit constraints.
+"""

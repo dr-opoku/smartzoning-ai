@@ -60,6 +60,7 @@ The community has already produced great thinking and single-purpose tools aroun
 | **[Claude Code](claude/README.md)** | `32,086 → 13,458` tokens | **−58%** | [`claude/hooks/context_handoff.py`](claude/hooks/context_handoff.py) | [`claude/tests/`](claude/tests/test_context_handoff.py) |
 | **[Antigravity CLI](antigravity/README.md)** | `18.8k → 5.7k` TUI (`13,390 → 4,124` headless) | **−70%** | [`antigravity/hooks/context_handoff.py`](antigravity/hooks/context_handoff.py) | [`antigravity/tests/`](antigravity/tests/test_context_handoff.py) |
 | **[Codex CLI](codex/README.md)** | `~15,600 → ~3,600` tokens | **−77%** | [`codex/hooks/context_soft_handoff.py`](codex/hooks/context_soft_handoff.py) | [`codex/tests/`](codex/tests/test_context_handoff.py) |
+| **[Ollama](ollama/README.md)** | `explicit num_ctx` (model-class profiles) | `zero silent truncation` | [`ollama/ollama_context_guard.py`](ollama/ollama_context_guard.py) | [`ollama/tests/`](ollama/tests/test_ollama_context_guard.py) |
 
 *(Each measurement is a within-product before/after comparison; see each guide for exact versions and methodology.)*
 
@@ -87,7 +88,8 @@ Test all three vendor hooks locally with **Python 3.8+**—no AI account, API ke
 ```bash
 python3 -B claude/tests/test_context_handoff.py && \
 python3 -B antigravity/tests/test_context_handoff.py && \
-python3 -B codex/tests/test_context_handoff.py
+python3 -B codex/tests/test_context_handoff.py && \
+python3 -B ollama/tests/test_ollama_context_guard.py
 ```
 
 ---
@@ -101,6 +103,7 @@ token-window-optimizer/
 ├── claude/          # Lean settings, two-tier hook, and offline tests
 ├── antigravity/     # Lean minimal+worker agents, skill router, hook, and tests
 ├── codex/           # Lean TOML profile, hook config, two-tier hook, and tests
+├── ollama/          # Explicit num_ctx guide, Modelfile template, guard, and tests
 ├── gemini/          # Manual handoff & prompt-trimming notes for Gemini chat/API
 └── docs/            # Shared method (startup, delegation, handoff, skill-hook alignment)
 ```
