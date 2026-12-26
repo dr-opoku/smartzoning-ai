@@ -1,4 +1,4 @@
-# Token Window Optimization in Claude Code
+# SmartZoningAI for Claude Code
 
 Cut baseline startup context by **58%** (`32,086 → 13,458` tokens) and run a **two-tier, skill-aligned context hook** that never fights `/compact` or interrupts a ticket mid-edit.
 

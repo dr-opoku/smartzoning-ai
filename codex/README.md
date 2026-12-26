@@ -1,4 +1,4 @@
-# Token Window Optimization in Codex CLI
+# SmartZoningAI for Codex CLI
 
 Cut baseline startup context by **77%** (`15,600 → 3,600` tokens) with a lean profile, and run a **two-tier, skill-aligned context hook** that never fights compaction or interrupts a ticket mid-edit.
 
@@ -40,7 +40,7 @@ See the canonical **Four Modes** table (`advisory`, `implement-soft`, `handoff`,
 You can wire `PreToolUse`, `PostToolUse`, `Stop`, and `PostCompact` in `~/.codex/hooks.json` (see [`hooks.example.json`](./hooks.example.json)) in either of two ways:
 
 - **Option A — Point directly at your cloned repo (no copy needed):**
-  Replace `~/.codex/hooks/context_soft_handoff.py` in `hooks.json` with the absolute path to your local clone (for example, `python3 /path/to/token-window-optimization/codex/hooks/context_soft_handoff.py`). Any updates you pull or edit in the repo take effect immediately.
+  Replace `~/.codex/hooks/context_soft_handoff.py` in `hooks.json` with the absolute path to your local clone (for example, `python3 /path/to/smartzoning-ai/codex/hooks/context_soft_handoff.py`). Any updates you pull or edit in the repo take effect immediately.
 - **Option B — Copy into `~/.codex/hooks/` (isolated from repo edits):**
   ```bash
   mkdir -p ~/.codex/hooks

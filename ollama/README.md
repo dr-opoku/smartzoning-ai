@@ -1,10 +1,10 @@
-# Ollama Token Window Optimization
+# SmartZoningAI for Ollama
 
-**Make `num_ctx` explicit, eliminate silent startup truncation, and keep local sessions inside the smart zone—without relying on vendor-specific defaults.**
+**Make `num_ctx` explicit, eliminate silent startup truncation, and keep local sessions inside the smart zone — without relying on vendor-specific defaults.**
 
 This guide follows the same three-layer pattern as the rest of this repository (**start small**, **stay clean**, **stop in time**), split into:
 - **Part A (Procedural, model-agnostic):** How to control, measure, and guard context across Ollama's API, CLI, and OpenAI-compatible endpoints.
-- **Part B (Model-specific template):** Transferable smart-zone / dumb-zone budgets across model classes—from small `3B–9B` models to `70B+` models and native decision models like `nemotron-3.5-decision`.
+- **Part B (Model-specific template):** Transferable smart-zone / dumb-zone budgets across model classes — from small `3B–9B` models to `70B+` models and native decision models like `nemotron-3.5-decision`.
 
 ---
 
@@ -21,7 +21,7 @@ This guide follows the same three-layer pattern as the rest of this repository (
 
 ### A.2 Deliberate `num_ctx` Configuration
 
-Never inherit Ollama's auto-default—recent versions scale it automatically by detected server VRAM tier (`4096` <24 GiB, `32768` 24–48 GiB, `262144` ≥48 GiB), which causes the same prompt to behave differently across machines.
+Never inherit Ollama's auto-default — recent versions scale it automatically by detected server VRAM tier (`4096` <24 GiB, `32768` 24–48 GiB, `262144` ≥48 GiB), which causes the same prompt to behave differently across machines.
 
 **Precedence (highest → lowest):**
 1. Per-request `options.num_ctx` *(native `/api/*` only)*
@@ -76,7 +76,7 @@ FROM nemotron-3.5-decision
 PARAMETER num_ctx 16384
 ```
 
-On `/v1/systemone`, keep `text + schema <= 65,536` UTF-8 bytes—`validate_decision_payload()` in [`ollama_context_guard.py`](ollama_context_guard.py) enforces this before sending a request.
+On `/v1/systemone`, keep `text + schema <= 65,536` UTF-8 bytes — `validate_decision_payload()` in [`ollama_context_guard.py`](ollama_context_guard.py) enforces this before sending a request.
 
 ---
 

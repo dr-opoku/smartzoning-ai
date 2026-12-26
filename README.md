@@ -1,15 +1,35 @@
-# Token Window Optimization
+# SmartZoningAI
 
-**AI coding tools get forgetful as conversations grow, because hidden startup instructions and long histories fill their working memory before you finish your work.** This repository gives you simple, ready-to-use setups to start leaner, keep sessions sharp longer, and know when to start fresh across **Antigravity CLI**, **Claude Code**, **Codex CLI**, and **Ollama**. In my own setup as the repository publisher, these configs achieved a considerable reduction in startup tokens—your exact results will vary depending on your tools, models, and workflow.
+**Context window optimization for AI coding agents.** SmartZoningAI helps you reduce the instructions and tool definitions loaded at startup, track how much context a session uses and decide when to hand work over to a fresh session.
+
+In a Codex CLI test, a first message of `Hello!` used about 15,600 tokens with the original settings and 3,600 with a leaner setup. That left roughly 12,000 more tokens for the work itself. Results depend on the model, tools and settings.
+
+## Getting started
+
+```bash
+git clone https://github.com/dr-opoku/smartzoning-ai.git
+cd smartzoning-ai
+```
+
+Choose the guide for [Antigravity CLI](antigravity/README.md), [Claude Code](claude/README.md), [Codex CLI](codex/README.md) or [Ollama](ollama/README.md). Each guide explains how to check your current settings before making changes.
+
+If you already have a clone, you can keep its current folder name and any hook paths that point to it. Run `git remote -v` in that folder. If `origin` points to this project, update it with the command that matches your connection.
+
+```bash
+# HTTPS
+git remote set-url origin https://github.com/dr-opoku/smartzoning-ai.git
+# Or SSH
+git remote set-url origin git@github.com:dr-opoku/smartzoning-ai.git
+```
 
 ---
 
 ## Why This Exists: The Smart Zone vs. The Dumb Zone
 
-Every AI session runs inside a **token window**—the model's working memory. Even when a tool advertises a 200k–1M+ token limit, answer quality does not stay flat from start to finish:
+Every AI session runs inside a **token window** — the model's working memory. Even when a tool advertises a 200k–1M+ token limit, answer quality does not stay flat from start to finish:
 
 - **The Smart Zone:** Early in the window, the model follows rules reliably, tracks details, and makes fewer mistakes.
-- **The Dumb Zone:** As the window fills with old logs, unused tool definitions, and long chat history, accuracy drops quietly. There is no error message—the model simply drifts, repeats mistakes, or ignores earlier instructions.
+- **The Dumb Zone:** As the window fills with old logs, unused tool definitions, and long chat history, accuracy drops quietly. There is no error message — the model simply drifts, repeats mistakes, or ignores earlier instructions.
 
 This practical mental model was popularized by **Matt Pocock** at [aihero.dev](https://www.aihero.dev) (see [`dictionary-of-ai-coding`](https://github.com/mattpocock/dictionary-of-ai-coding) and [`skills`](https://github.com/mattpocock/skills)). It is also backed by empirical research:
 
@@ -20,7 +40,7 @@ That is why the hooks in this repository use practical early warnings (starting 
 
 ### The Hidden Startup Tax
 
-By default, CLI coding tools load a lot of extras before you type your first message—built-in instructions, tool schemas, connectors, and skill lists. That shrinks your smart zone on turn 1:
+By default, CLI coding tools load a lot of extras before you type your first message — built-in instructions, tool schemas, connectors, and skill lists. That shrinks your smart zone on turn 1:
 
 ```text
 Default CLI  : [### startup bloat ###][------ remaining smart zone ------| dumb zone ]
@@ -43,7 +63,7 @@ Before changing anything, check what your tool is already holding in memory:
 The community has built strong thinking and focused tools around context management:
 
 - **Concepts & definitions:** Matt Pocock's [aihero.dev](https://www.aihero.dev) and [`dictionary-of-ai-coding`](https://github.com/mattpocock/dictionary-of-ai-coding) explain *why* context degrades, and his post [How To Kill The Bloat In Claude Code's System Prompt](https://www.aihero.dev/how-to-kill-the-bloat-in-claude-codes-system-prompt) covers trimming startup overhead.
-- **Status bars & visualizers:** Focused community tools help you *see* token usage live—for example [`AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor`](https://github.com/AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor) and [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor) for **Antigravity CLI**, and [`Moviw/codex-statusline`](https://github.com/Moviw/codex-statusline) for **Codex CLI** (plus Codex's built-in `/statusline` picker).
+- **Status bars & visualizers:** Focused community tools help you *see* token usage live — for example [`AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor`](https://github.com/AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor) and [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor) for **Antigravity CLI**, and [`Moviw/codex-statusline`](https://github.com/Moviw/codex-statusline) for **Codex CLI** (plus Codex's built-in `/statusline` picker).
 
 **What this repository adds** is a single, repeatable workflow across **four environments**:
 
@@ -60,14 +80,14 @@ The community has built strong thinking and focused tools around context managem
    - **Claude Code:** lean settings & permission trims ([`claude/README.md`](claude/README.md); see also Matt Pocock's [bloat-reduction guide](https://www.aihero.dev/how-to-kill-the-bloat-in-claude-codes-system-prompt)).
    - **Codex CLI:** lean TOML profile ([`codex/README.md`](codex/README.md)).
    - **Ollama (CLI / API):** explicit `num_ctx` and lean `Modelfile` ([`ollama/README.md`](ollama/README.md)).
-2. **Stay clean (In-Session Delegation):** Send noisy work—like searching 20 files or reading web pages—to a separate worker subagent so raw output stays out of your main window.
+2. **Stay clean (In-Session Delegation):** Send noisy work — like searching 20 files or reading web pages — to a separate worker subagent so raw output stays out of your main window.
 3. **Stop in time (Two-Tier Hook & Handoff):** Use a lightweight automatic check to watch token usage. At **120k tokens**, it gently suggests `/compact` or a fresh-session handoff; at **150k tokens**, it reinforces the reminder.
 
 ---
 
 ## Measured Results & Vendor Parity
 
-The numbers below come from **my own setup as the repository publisher**. Individual setups differ—you may see a larger or smaller reduction depending on which MCP servers, skills, connectors, and models you enable.
+The numbers below come from **my own setup as the repository publisher**. Individual setups differ — you may see a larger or smaller reduction depending on which MCP servers, skills, connectors, and models you enable.
 
 | Environment | Publisher Baseline → Optimized (Turn 1) | Publisher Result | Runnable Hook / Guard | Offline Tests |
 | :--- | ---: | ---: | :---: | :---: |
@@ -109,7 +129,7 @@ The three active modes differ mainly in **whether `/compact` is treated as equal
 
 You can switch modes per command, per session, or in your tool's config file using the hook's mode variable (see each vendor folder's `README.md` for the exact name and snippet):
 
-- **Default:** no extra setting needed—`advisory` runs automatically once the hook is registered.
+- **Default:** no extra setting needed — `advisory` runs automatically once the hook is registered.
 - **Strict handoff:** set the hook mode to `handoff` for sessions where you always want a written handoff file.
 - **Temporarily disable:** set the hook mode to `off` without uninstalling anything.
 
@@ -117,13 +137,14 @@ You can switch modes per command, per session, or in your tool's config file usi
 
 ## Quick Verification (Offline, Zero Dependencies)
 
-Test all four vendor modules locally with **Python 3.9+**—no AI account, API keys, or config changes needed:
+Test all four vendor modules locally with **Python 3.9+** — no AI account, API keys, or config changes needed:
 
 ```bash
 python3 -B antigravity/tests/test_context_handoff.py && \
 python3 -B claude/tests/test_context_handoff.py && \
 python3 -B codex/tests/test_context_handoff.py && \
-python3 -B ollama/tests/test_ollama_context_guard.py
+python3 -B ollama/tests/test_ollama_context_guard.py && \
+python3 -B tests/test_hook_parity.py
 ```
 
 ---
@@ -131,7 +152,7 @@ python3 -B ollama/tests/test_ollama_context_guard.py
 ## Repository Structure
 
 ```text
-token-window-optimization/
+smartzoning-ai/
 ├── README.md        # Problem framing, science links, results, and plain-English guide
 ├── LICENSE.md       # Open-source license
 ├── antigravity/     # Lean minimal+worker agents, skill router, hook, and tests

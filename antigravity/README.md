@@ -1,10 +1,10 @@
-# Token Window Optimization in Antigravity CLI (`agy`)
+# SmartZoningAI for Antigravity CLI (`agy`)
 
 A practical, empirically verified guide to preserving context window quality in Antigravity CLI across three complementary layers:
 
 1. **Start small (startup prompt optimization):** Cut baseline startup context by **70%** (`18.8k → 5.7k` tokens) without losing capabilities.
 2. **Stay clean mid-session (in-session delegation):** Offload heavy exploration, web search, and multimodal reads to an isolated `worker` subagent so raw tool output never bloats the main conversation window.
-3. **Stop in time (cross-session handoff):** Write a structured, verified handoff note before context degrades and continue in a fresh session—manually or with automated threshold reminders via `.agents/hooks.json`.
+3. **Stop in time (cross-session handoff):** Write a structured, verified handoff note before context degrades and continue in a fresh session — manually or with automated threshold reminders via `.agents/hooks.json`.
 
 ---
 
@@ -67,7 +67,7 @@ discrepancy first.
 
 ### Automating two-tier, skill-aligned reminders (`hooks/context_handoff.py`)
 
-Rather than relying on the model to notice how full its context is—or letting an always-on hook fight `/compact` and interrupt `/implement` mid-ticket—this guide ships a runnable Python hook ([`hooks/context_handoff.py`](./hooks/context_handoff.py)), config ([`examples/.agents/hooks.json`](./examples/.agents/hooks.json)), and offline tests ([`tests/test_context_handoff.py`](./tests/test_context_handoff.py)).
+Rather than relying on the model to notice how full its context is — or letting an always-on hook fight `/compact` and interrupt `/implement` mid-ticket — this guide ships a runnable Python hook ([`hooks/context_handoff.py`](./hooks/context_handoff.py)), config ([`examples/.agents/hooks.json`](./examples/.agents/hooks.json)), and offline tests ([`tests/test_context_handoff.py`](./tests/test_context_handoff.py)).
 
 | Mode | 120k (Tier 1 — Flexible Zone) | 150k (Tier 2 — Safety Net) | `Stop` Hook |
 | :--- | :--- | :--- | :--- |
@@ -104,7 +104,7 @@ While **handoff** moves work *between* sessions, **delegation** keeps the *curre
 
 ### The Context Paradox
 
-Startup tokens are **static and prompt-cached** across turns, making them the cheapest tokens in a session. If you disable subagents just to save startup tokens, a single broad codebase exploration or web research task will dump **30k–100k uncached tokens** of raw file contents and command output into your main thread—wiping out your startup savings 5–10× over and pushing you toward a handoff prematurely.
+Startup tokens are **static and prompt-cached** across turns, making them the cheapest tokens in a session. If you disable subagents just to save startup tokens, a single broad codebase exploration or web research task will dump **30k–100k uncached tokens** of raw file contents and command output into your main thread — wiping out your startup savings 5–10× over and pushing you toward a handoff prematurely.
 
 ### The Lean Main + Full-Capability `worker` Pattern
 
@@ -112,7 +112,7 @@ Move heavy tools across a subagent boundary instead of removing them:
 
 1. **Main agent (`minimal`)** stays lean (~5.7k startup) and owns conversation state, decisions, and targeted edits.
 2. **Helper subagent (`worker`)** carries the full heavy toolset (`read_file`, `write_file`, `edit_file`, `run_command`, `search_web`) with `mainAgent: false`, `subagent: true`.
-   - **Important behavior:** Custom main agents do not automatically inherit built-in subagents—they only see custom subagents defined in `.agents/agents/`. Defining `worker.md` restores web search, multimodal reading, and isolated research for only **~385 tokens** in the main agent's startup context.
+   - **Important behavior:** Custom main agents do not automatically inherit built-in subagents — they only see custom subagents defined in `.agents/agents/`. Defining `worker.md` restores web search, multimodal reading, and isolated research for only **~385 tokens** in the main agent's startup context.
 
 ```text
 User prompt
@@ -151,7 +151,7 @@ In a default `agy` session, four buckets make up the baseline before your first 
 
 Define a custom agent in `.agents/agents/minimal.md` (workspace-level) or `~/.gemini/config/agents/minimal.md` (global) with `mainAgent: true` and an explicit `tools:` whitelist.
 
-**Key finding:** Listing `tools:` in custom agent frontmatter genuinely strips omitted tool schemas from the request—it does not merely gate permissions. Antigravity also removes the corresponding feature sections from the system prompt (`4.4k → 2.2k`), avoiding instruction/tool drift.
+**Key finding:** Listing `tools:` in custom agent frontmatter genuinely strips omitted tool schemas from the request — it does not merely gate permissions. Antigravity also removes the corresponding feature sections from the system prompt (`4.4k → 2.2k`), avoiding instruction/tool drift.
 
 ### Step 2: Move heavy schemas to `worker` (`5.3k → 2.7k` in System tools)
 
@@ -164,7 +164,7 @@ Even with only 4 tools (`read_file`, `write_file`, `edit_file`, `run_command`), 
 Replacing `read_file` and `write_file` on the main agent with `invoke_subagent` leaves the main agent with:
 
 - `run_command` (+ auto-bundled `manage_task`) for reading text files, searching (`rg`, `grep`), file creation, git, tests, and CLIs.
-- `edit_file` (+605 tokens) for reliable surgical inline edits. *(Optional—omit if you want to drop another ~0.6k tokens.)*
+- `edit_file` (+605 tokens) for reliable surgical inline edits. *(Optional — omit if you want to drop another ~0.6k tokens.)*
 - `invoke_subagent` for delegating heavy/specialized operations to `worker`.
 
 ### Step 3: Trim auto-loaded skills without deleting them (`1.7k → 302 tokens`)
