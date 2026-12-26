@@ -1,6 +1,6 @@
 # Shared Token Window Optimization Method
 
-Every environment in this repository ([Claude](../claude/README.md), [Antigravity](../antigravity/README.md), and [Codex](../codex/README.md)) builds on the same four practical techniques.
+Every environment in this repository ([Antigravity](../antigravity/README.md), [Claude](../claude/README.md), [Codex](../codex/README.md), and [Ollama](../ollama/README.md)) builds on the same four practical techniques. *(For legacy Gemini CLI / chat / API notes: Google is [moving Gemini CLI to Antigravity](https://geminicli.com/); use the handoff template below directly in any chat or API request.)*
 
 ## 1. Startup Optimization
 

@@ -33,19 +33,14 @@ include_instructions = false
 
 This guide ships a runnable Python hook ([`hooks/context_soft_handoff.py`](./hooks/context_soft_handoff.py)), example hook wiring ([`hooks.example.json`](./hooks.example.json)), and offline tests ([`tests/test_context_handoff.py`](./tests/test_context_handoff.py)).
 
-| Mode | 120k (Tier 1 — Flexible Zone) | 150k (Tier 2 — Safety Net) | `Stop` Hook |
-| :--- | :--- | :--- | :--- |
-| **`advisory`** *(default)* | Gentle choice: compact, handoff, or continue | Firmer recommendation to compact or hand off | Only checks once at 150k+ |
-| **`implement-soft`** *(auto-detected when `/implement` runs)* | Quiet note: finish & commit current ticket first, then offer compact vs. handoff at commit boundary | Safety-net note: wrap up current commit, then compact or hand off before next ticket | **Never blocks** |
-| **`handoff`** *(opt-in strict)* | Finish current step, then write a handoff | Final request to write a handoff | Checks once if no handoff written |
-| **`off`** | Silent | Silent | Silent |
+See the canonical **Four Modes** table (`advisory`, `implement-soft`, `handoff`, `off`) in the [root README](../README.md#the-four-modes).
 
 ### Install the hook
 
 You can wire `PreToolUse`, `PostToolUse`, `Stop`, and `PostCompact` in `~/.codex/hooks.json` (see [`hooks.example.json`](./hooks.example.json)) in either of two ways:
 
 - **Option A — Point directly at your cloned repo (no copy needed):**
-  Replace `~/.codex/hooks/context_soft_handoff.py` in `hooks.json` with the absolute path to your local clone (for example, `python3 /path/to/token-window-optimizer/codex/hooks/context_soft_handoff.py`). Any updates you pull or edit in the repo take effect immediately.
+  Replace `~/.codex/hooks/context_soft_handoff.py` in `hooks.json` with the absolute path to your local clone (for example, `python3 /path/to/token-window-optimization/codex/hooks/context_soft_handoff.py`). Any updates you pull or edit in the repo take effect immediately.
 - **Option B — Copy into `~/.codex/hooks/` (isolated from repo edits):**
   ```bash
   mkdir -p ~/.codex/hooks

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/token-window-optimization)
+# SPDX-License-Identifier: MIT
 """Antigravity CLI (`agy`) hook: two-tier, skill-aligned context window monitor.
 
 Register for PreInvocation and Stop in .agents/hooks.json (or ~/.gemini/config/hooks.json).

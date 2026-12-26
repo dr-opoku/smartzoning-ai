@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/token-window-optimization)
+# SPDX-License-Identifier: MIT
 """Codex CLI hook: two-tier, skill-aligned context window monitor.
 
 Register for PreToolUse, PostToolUse, Stop, and PostCompact.

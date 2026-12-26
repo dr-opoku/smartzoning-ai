@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/token-window-optimization)
+# SPDX-License-Identifier: MIT
 """Zero-dependency context-window guard for Ollama workflows.
 
 Provides:
