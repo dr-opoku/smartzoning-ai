@@ -1,6 +1,6 @@
 # Shared Token Window Optimization Method
 
-Every environment in this repository ([Claude](../claude/README.md), [Antigravity](../antigravity/README.md), [Codex](../codex/README.md), and [Gemini](../gemini/README.md)) builds on the same four practical techniques.
+Every environment in this repository ([Claude](../claude/README.md), [Antigravity](../antigravity/README.md), and [Codex](../codex/README.md)) builds on the same four practical techniques.
 
 ## 1. Startup Optimization
 
