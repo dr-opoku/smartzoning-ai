@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/smartzoningai)
+# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/smartzoning-ai)
 # SPDX-License-Identifier: MIT
 """Codex CLI hook: two-tier, skill-aligned context window monitor.
 

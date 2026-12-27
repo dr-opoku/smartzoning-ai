@@ -1,6 +1,6 @@
 # SmartZoningAI
 
-[![Offline Hook Tests](https://github.com/dr-opoku/smartzoningai/actions/workflows/test.yml/badge.svg)](https://github.com/dr-opoku/smartzoningai/actions/workflows/test.yml)
+[![Offline Hook Tests](https://github.com/dr-opoku/smartzoning-ai/actions/workflows/test.yml/badge.svg)](https://github.com/dr-opoku/smartzoning-ai/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen.svg)](#quick-verification-offline-zero-dependencies)
@@ -12,8 +12,8 @@ In a Codex CLI test, a first message of `Hello!` used about 15,600 tokens with t
 ## Getting started
 
 ```bash
-git clone https://github.com/dr-opoku/smartzoningai.git
-cd smartzoningai
+git clone https://github.com/dr-opoku/smartzoning-ai.git
+cd smartzoning-ai
 ```
 
 Choose the guide for [Antigravity CLI](antigravity/README.md), [Claude Code](claude/README.md), [Codex CLI](codex/README.md) or [Ollama](ollama/README.md). Each guide explains how to check your current settings before making changes and lets you review every file before copying or wiring it — no opaque auto-installer required.
@@ -156,7 +156,7 @@ python3 -B tests/test_hook_parity.py
 ## Repository Structure
 
 ```text
-smartzoningai/
+smartzoning-ai/
 ├── README.md        # Problem framing, science links, results, and plain-English guide
 ├── LICENSE.md       # MIT License
 ├── SECURITY.md      # Security model and vulnerability reporting

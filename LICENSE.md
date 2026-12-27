@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/smartzoningai)
+Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/smartzoning-ai)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

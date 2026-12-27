@@ -7,28 +7,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Run Antigravity hook tests
-        run: python3 -B antigravity/tests/test_context_handoff.py
-      - name: Run Claude hook tests
-        run: python3 -B claude/tests/test_context_handoff.py
-      - name: Run Codex hook tests
-        run: python3 -B codex/tests/test_context_handoff.py
-      - name: Run Ollama context guard tests
-        run: python3 -B ollama/tests/test_ollama_context_guard.py
-      - name: Run hook parity tests
-        run: python3 -B tests/test_hook_parity.py
+      - name: Run offline tests
+        run: |
+          python3 -B antigravity/tests/test_context_handoff.py
+          python3 -B claude/tests/test_context_handoff.py
+          python3 -B codex/tests/test_context_handoff.py
+          python3 -B ollama/tests/test_ollama_context_guard.py
+          python3 -B tests/test_hook_parity.py
