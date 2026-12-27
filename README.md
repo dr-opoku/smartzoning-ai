@@ -73,7 +73,7 @@ The community has built strong thinking and focused tools around context managem
 
 1. **Cross-tool parity:** The same three-layer pattern for Antigravity CLI, Claude Code, Codex CLI, and Ollama.
 2. **Flow-friendly hooks:** Automatic checks report your remaining space without breaking your focus, fighting `/compact`, or disrupting multi-step tasks.
-3. **Measurable & testable:** Every guide records a before/after baseline from the publisher's setup and ships zero-dependency Python unit tests you can run offline.
+3. **Measurable & testable:** Each guide includes a before/after example and offline Python unit tests.
 
 ---
 
@@ -91,9 +91,9 @@ The community has built strong thinking and focused tools around context managem
 
 ## Measured Results & Vendor Parity
 
-The numbers below come from **my own setup as the repository publisher**. Individual setups differ — you may see a larger or smaller reduction depending on which MCP servers, skills, connectors, and models you enable.
+These example measurements depend on the tools, models and settings used. Your results will differ.
 
-| Environment | Publisher Baseline → Optimized (Turn 1) | Publisher Result | Runnable Hook / Guard | Offline Tests |
+| Environment | Example Baseline → Optimized (Turn 1) | Example Result | Runnable Hook / Guard | Offline Tests |
 | :--- | ---: | ---: | :---: | :---: |
 | **[Antigravity CLI](antigravity/README.md)** | `18.8k → 5.7k` TUI (`13,390 → 4,124` headless) | **−70%** | [`antigravity/hooks/context_handoff.py`](antigravity/hooks/context_handoff.py) | [`antigravity/tests/`](antigravity/tests/test_context_handoff.py) |
 | **[Claude Code](claude/README.md)** | `32,086 → 13,458` tokens | **−58%** | [`claude/hooks/context_handoff.py`](claude/hooks/context_handoff.py) | [`claude/tests/`](claude/tests/test_context_handoff.py) |
