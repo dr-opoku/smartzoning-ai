@@ -40,7 +40,7 @@ See the canonical **Four Modes** table (`advisory`, `implement-soft`, `handoff`,
 You can wire `PreToolUse`, `PostToolUse`, `Stop`, and `PostCompact` in `~/.codex/hooks.json` (see [`hooks.example.json`](./hooks.example.json)) in either of two ways:
 
 - **Option A — Point directly at your cloned repo (no copy needed):**
-  Replace `~/.codex/hooks/context_soft_handoff.py` in `hooks.json` with the absolute path to your local clone (for example, `python3 /path/to/smartzoning-ai/codex/hooks/context_soft_handoff.py`). Any updates you pull or edit in the repo take effect immediately.
+  Replace `~/.codex/hooks/context_soft_handoff.py` in `hooks.json` with the absolute path to your local clone (for example, `python3 /path/to/smartzoningai/codex/hooks/context_soft_handoff.py`). Any updates you pull or edit in the repo take effect immediately.
 - **Option B — Copy into `~/.codex/hooks/` (isolated from repo edits):**
   ```bash
   mkdir -p ~/.codex/hooks

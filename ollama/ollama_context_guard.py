@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/smartzoning-ai)
+# Copyright (c) 2026 Dr. Daniel A. Opoku (https://github.com/dr-opoku/smartzoningai)
 # SPDX-License-Identifier: MIT
 """Zero-dependency context-window guard for Ollama workflows.
 
